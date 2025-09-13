@@ -1,0 +1,103 @@
+@use './common/mixins' as *;
+@use './common/breakpoints' as bp;
+
+.screenshots {
+  @include media(to-desktop) {
+    .text {
+      line-height: 150%;
+    }
+  }
+}
+
+.screenshots-wrapper {
+  display: flex;
+
+  @include media(to-desktop) {
+    margin-top: 20px;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  @include media(desktop) {
+    margin-top: 24px;
+    gap: 152px;
+    align-items: center;
+  }
+}
+
+.screenshots-list {
+  display: flex;
+  flex-direction: column;
+
+  @include media(to-desktop) {
+    gap: 12px;
+  }
+
+  @include media(desktop) {
+    gap: 16px;
+  }
+}
+
+.screenshots-item {
+  background-color: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 400;
+  line-height: 150%;
+
+  @include media(to-desktop) {
+    padding: 12px 16px;
+    width: 343px;
+    height: 48px;
+    font-size: 16px;
+  }
+
+  @include media(desktop) {
+    padding: 16px 24px;
+    width: 416px;
+    height: 62px;
+    font-size: 20px;
+  }
+}
+
+.screenshots-img-wrapper {
+  display: flex;
+  align-items: center;
+
+  @include media(to-desktop) {
+    gap: 16px;
+  }
+
+  @include media(desktop) {
+    gap: 80px;
+  }
+}
+
+.screenshots-img {
+  object-fit: contain;
+
+  @include media(to-desktop) {
+    width: 164px;
+    height: 177px;
+  }
+
+  @include media(desktop) {
+    width: 232px;
+    height: 370px;
+  }
+}
+
+.screenshots-text-wrapper {
+  background-color: rgba(0, 88, 179, 0.2);
+
+  @include media(to-desktop) {
+    padding: 24px 16px;
+    width: 163px;
+  }
+
+  @include media(desktop) {
+    padding: 24px;
+    width: 416px;
+  }
+}

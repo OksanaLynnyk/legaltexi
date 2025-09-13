@@ -1,0 +1,63 @@
+@use './common/mixins' as *;
+@use './common/breakpoints' as bp;
+
+.progression-container {
+  position: relative;
+
+  @include media(to-desktop) {
+    .text {
+      line-height: 150%;
+    }
+  }
+}
+
+.progression-item {
+  background-color: rgba(0, 99, 230, 0.3);
+  display: flex !important;
+  flex-direction: column;
+
+  @include media(to-desktop) {
+    gap: 8px;
+    padding: 16px;
+    width: 221px !important;
+    height: 74px !important;
+  }
+
+  @include media(desktop) {
+    gap: 16px;
+    padding: 24px;
+    width: 368px !important;
+    height: 70px !important;
+  }
+}
+
+.progression-text {
+  font-weight: 400;
+  line-height: 150%;
+
+  @include media(to-desktop) {
+    font-size: 14px;
+  }
+
+  @include media(desktop) {
+    font-size: 16px;
+  }
+}
+
+.progression-list {
+  @include media(to-desktop) {
+    margin-top: 20px;
+    margin-bottom: 72px;
+  }
+
+  @include media(desktop) {
+    margin-top: 24px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    gap: 24px;
+  }
+}

@@ -1,0 +1,89 @@
+@use './common/mixins' as *;
+@use './common/breakpoints' as bp;
+
+.gameplay-container {
+  position: relative;
+
+  @include media(to-desktop) {
+    .text {
+      line-height: 150%;
+    }
+  }
+}
+
+.gameplay-item {
+  background-color: rgba(0, 99, 230, 0.3);
+  display: flex !important;
+  flex-direction: column;
+
+  @include media(to-desktop) {
+    gap: 8px;
+    padding: 16px;
+    width: 311px !important;
+    height: 74px !important;
+  }
+
+  @include media(desktop) {
+    gap: 16px;
+    padding: 24px;
+    width: 368px !important;
+    height: 94px !important;
+  }
+}
+
+.gameplay-text {
+  font-weight: 400;
+  line-height: 150%;
+
+  @include media(to-desktop) {
+    font-size: 14px;
+  }
+
+  @include media(desktop) {
+    font-size: 16px;
+  }
+}
+
+.pagination {
+  @include media(to-desktop) {
+    bottom: 92px !important;
+    transform: translateY(100%) !important;
+
+    .bullet {
+      border-radius: 0;
+      width: 32px;
+      height: 32px;
+      color: rgba(0, 99, 230, 0.4);
+      cursor: pointer;
+      transition: color 300ms ease;
+
+      &.swiper-bullet-active {
+        color: #0063e6;
+      }
+    }
+  }
+}
+
+.pagination {
+  @include media(desktop) {
+    display: none;
+  }
+}
+
+.gameplay-list {
+  @include media(to-desktop) {
+    margin-top: 20px;
+    margin-bottom: 72px;
+  }
+
+  @include media(desktop) {
+    margin-top: 24px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    gap: 24px;
+  }
+}

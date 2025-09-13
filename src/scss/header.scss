@@ -1,0 +1,210 @@
+@use './common/mixins' as *;
+@use './common/breakpoints' as bp;
+
+.header {
+  position: fixed;
+  width: 100%;
+  z-index: 999;
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(50px);
+
+  @include media(to-desktop) {
+    height: 76px;
+  }
+
+  @include media(desktop) {
+    height: 108px;
+  }
+}
+
+.header-container {
+  position: fixed;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  left: 50%;
+  transform: translateX(-50%);
+  justify-content: space-between;
+
+  @include media(to-desktop) {
+    padding-left: 15px;
+    padding-right: 15px;
+    max-width: 373px;
+    height: 76px;
+  }
+
+  @include media(desktop) {
+    max-width: 1442px;
+    padding-left: 72px;
+    padding-right: 72px;
+    height: 108px;
+  }
+}
+
+.nav {
+  @include media(to-desktop) {
+    display: none;
+    visibility: hidden;
+  }
+}
+
+.link-logo {
+  display: flex;
+  align-items: center;
+
+  @include media(to-desktop) {
+    gap: 4px;
+  }
+
+  @include media(desktop) {
+    gap: 12px;
+  }
+}
+
+.logo-img {
+  @include media(to-desktop) {
+    border-radius: 2px;
+    width: 20px;
+    height: 20px;
+  }
+
+  @include media(desktop) {
+    border-radius: 6px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.logo-text {
+  font-weight: 700;
+  line-height: 150%;
+
+  @include media(to-desktop) {
+    font-size: 16px;
+  }
+
+  @include media(desktop) {
+    font-size: 24px;
+  }
+}
+
+.nav-list {
+  display: flex;
+
+  @include media(to-desktop) {
+    flex-direction: column;
+    gap: 12px;
+    align-items: end;
+  }
+
+  @include media(desktop) {
+    gap: 24px;
+    align-items: center;
+  }
+}
+
+.header-dropdown {
+  max-width: 373px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms linear, transform 250ms linear;
+  position: fixed;
+  top: 76px;
+  z-index: 500;
+  padding: 0 15px 16px;
+  width: 100%;
+  visibility: hidden;
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px);
+
+  @media (max-width: 1441.98px) and (max-height: 271px) {
+    height: calc(100vh - 76px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  @include media(desktop) {
+    display: none;
+  }
+}
+
+.menu-open,
+.menu-close {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+
+  @include media(desktop) {
+    display: none;
+  }
+
+  svg {
+    transition: transform 0.3s ease;
+    width: 44px;
+    height: 44px;
+  }
+
+  &:hover,
+  &:focus {
+    svg {
+      transform: scale(1.1);
+    }
+  }
+}
+
+.nav-link {
+  transition: color 300ms ease;
+  font-weight: 400;
+  line-height: 150%;
+
+  @include media(to-desktop) {
+    font-size: 18px;
+  }
+
+  @include media(desktop) {
+    font-size: 24px;
+  }
+
+  &.active-true,
+  &:hover,
+  &:focus {
+    color: #f7b128;
+  }
+}
+
+.header-dropdown.open {
+  opacity: 1;
+  position: fixed;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  z-index: 500;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.header-dropdown:not(.open) {
+  transition: all 300ms ease;
+}
+
+.header-btn {
+  font-family: 'Work Sans', sans-serif;
+  background-color: #f7b128;
+  color: #00274d;
+  padding: 8px 12px;
+  width: 84px;
+  height: 37px;
+  transition: background-color 300ms ease;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 150%;
+  letter-spacing: -0.03em;
+
+  &.active-true,
+  &:hover,
+  &:focus {
+    background-color: #f9c647;
+  }
+}

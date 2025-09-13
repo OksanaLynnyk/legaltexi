@@ -1,0 +1,28 @@
+@use './common/mixins' as *;
+@use './common/breakpoints' as bp;
+
+.about-wrapper {
+  display: flex;
+
+  @include media(to-desktop) {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  @include media(desktop) {
+    align-items: center;
+    gap: 141px;
+  }
+}
+
+.about-img {
+  @include media(to-desktop) {
+    width: 333px;
+    height: 215px;
+  }
+
+  @include media(desktop) {
+    width: 519px;
+    height: 320px;
+  }
+}

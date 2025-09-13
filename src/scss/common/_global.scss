@@ -1,0 +1,136 @@
+@use './mixins' as *;
+@use './breakpoints' as bp;
+
+body {
+  margin: 0;
+}
+
+body.preload {
+  position: relative;
+}
+
+body.preload::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  z-index: 9999;
+  opacity: 1;
+  transition: opacity 300ms ease-out;
+}
+
+body.loaded::before {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.section {
+  @include media(to-desktop) {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  @include media(desktop) {
+    padding-top: 58px;
+    padding-bottom: 58px;
+  }
+}
+
+.container {
+  margin: 0 auto;
+
+  @include media(to-desktop) {
+    max-width: 373px;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  @include media(desktop) {
+    max-width: 1442px;
+    padding-left: 73px;
+    padding-right: 73px;
+  }
+
+  h1 {
+    font-weight: 700;
+    line-height: 150%;
+
+    @include media(to-desktop) {
+      font-size: 40px;
+    }
+
+    @include media(desktop) {
+      font-size: 64px;
+    }
+  }
+
+  h2 {
+    line-height: 150%;
+    text-align: center;
+    font-weight: 500;
+
+    @include media(to-desktop) {
+      font-size: 32px;
+      margin-bottom: 40px;
+    }
+
+    @include media(desktop) {
+      font-size: 48px;
+      margin-bottom: 56px;
+    }
+  }
+}
+
+pre {
+  font-family: inherit;
+  white-space: pre-line;
+  margin: 0;
+}
+
+.text {
+  font-weight: 400;
+
+  @include media(to-desktop) {
+    font-size: 14px;
+    line-height: 130%;
+  }
+
+  @include media(desktop) {
+    font-size: 24px;
+    line-height: 150%;
+  }
+}
+
+.card-title {
+  font-weight: 500;
+  line-height: 150%;
+
+  @include media(to-desktop) {
+    font-size: 16px;
+  }
+
+  @include media(desktop) {
+    font-size: 20px;
+  }
+}
+
+a:focus,
+button:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+  font-size: 40px;
+}

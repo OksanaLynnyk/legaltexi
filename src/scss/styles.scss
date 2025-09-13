@@ -1,0 +1,24 @@
+@use './common/global.scss';
+@use './header.scss';
+@use './hero.scss';
+@use './about.scss';
+@use './gameplay.scss';
+@use './screenshots.scss';
+@use './progression.scss';
+@use './faq.scss';
+@use './contact.scss';
+@use './footer.scss';
+@use './cookie-popup.scss';
+@use './pages.scss';
+
+:root {
+  font-family: 'Afacad', sans-serif;
+  background-color: #00274d;
+  color: #d9dfe4;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}

@@ -1,0 +1,81 @@
+@use './common/mixins' as *;
+@use './common/breakpoints' as bp;
+
+.footer {
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(50px);
+
+  @include media(to-desktop) {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  @include media(desktop) {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  padding-left: 32px;
+  padding-right: 32px;
+  justify-content: center;
+  align-items: center;
+
+  @include media(to-desktop) {
+    gap: 12px;
+  }
+
+  @include media(desktop) {
+    gap: 16px;
+  }
+}
+
+.footer-list {
+  display: flex;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.footer-text {
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 400;
+  text-align: center;
+
+  @include media(to-desktop) {
+    font-size: 14px;
+    line-height: 130%;
+  }
+
+  @include media(desktop) {
+    font-size: 16px;
+    line-height: 150%;
+  }
+}
+
+.footer-link {
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+  transition: color 300ms ease;
+
+  @include media(to-desktop) {
+    line-height: 130%;
+    font-size: 14px;
+  }
+
+  @include media(desktop) {
+    line-height: 150%;
+    font-size: 20px;
+  }
+
+  &:hover,
+  &:focus {
+    color: #f7b128;
+  }
+}

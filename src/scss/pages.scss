@@ -1,0 +1,123 @@
+@use './common/mixins' as *;
+@use './common/breakpoints' as bp;
+
+.pages-section {
+  width: 100%;
+
+  @include media(to-desktop) {
+    padding-top: 116px;
+  }
+
+  @include media(desktop) {
+    padding-top: 160px;
+  }
+
+  h1 {
+    font-family: 'Work Sans', sans-serif;
+    text-align: center;
+    font-weight: 700;
+
+    @include media(to-desktop) {
+      font-size: 28px;
+      line-height: 150%;
+      margin-bottom: 24px;
+    }
+
+    @include media(desktop) {
+      font-size: 48px;
+      line-height: 130%;
+      margin-bottom: 56px;
+    }
+  }
+
+  h2 {
+    font-weight: 600;
+    line-height: 130%;
+
+    @include media(to-desktop) {
+      font-size: 20px;
+    }
+
+    @include media(desktop) {
+      font-size: 32px;
+    }
+  }
+
+  pre,
+  a,
+  li {
+    font-weight: 400;
+    line-height: 130%;
+
+    @include media(to-desktop) {
+      font-size: 14px;
+    }
+
+    @include media(desktop) {
+      font-size: 24px;
+    }
+  }
+
+  a {
+    display: inline;
+    word-wrap: break-word;
+  }
+
+  ul {
+    list-style-type: disc;
+    padding-left: 26px;
+  }
+
+  .underline {
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
+  }
+}
+
+.bold {
+  font-weight: 500;
+}
+
+.pages-container {
+  margin: 0 auto;
+
+  @include media(to-desktop) {
+    width: 373px;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  @include media(desktop) {
+    width: 1442px;
+    padding-right: 73px;
+    padding-left: 73px;
+  }
+}
+
+@include media(to-desktop) {
+  .privacy {
+    padding-bottom: 459px;
+  }
+
+  .terms {
+    padding-bottom: 305px;
+  }
+
+  .cookies {
+    padding-bottom: 221px;
+  }
+}
+
+@include media(desktop) {
+  .privacy {
+    padding-bottom: 319px;
+  }
+
+  .terms {
+    padding-bottom: 405px;
+  }
+
+  .cookies {
+    padding-bottom: 174px;
+  }
+}
